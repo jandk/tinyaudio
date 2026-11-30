@@ -31,8 +31,9 @@ public interface AudioDecoder extends Closeable {
      * Reads up to {@code len} frames into planar buffers, one array per channel.
      *
      * <p>Samples are signed 16-bit, converted from the float output: scaled by 32768, rounded and clamped. Opus is
-     * soft clipped first, like libopus does for 16-bit output. Channels are in the codec's order: WAVE order for
-     * FLAC, Vorbis order for Vorbis and Opus.
+     * soft clipped first, like libopus does for 16-bit output. Channels are in WAVE order for every codec: Vorbis and
+     * Opus are reordered from Vorbis order. Above 8 channels, and for Opus mapping family 255, the order is up to the
+     * application, so channels come out as stored.
      *
      * <p>At least one frame is read, unless {@code len} is zero or the stream has ended. Fewer frames than requested
      * may be returned, even before the end.

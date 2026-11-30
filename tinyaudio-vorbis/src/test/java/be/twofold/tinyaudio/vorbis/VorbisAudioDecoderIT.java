@@ -1,5 +1,6 @@
 package be.twofold.tinyaudio.vorbis;
 
+import be.twofold.tinyaudio.core.internal.ChannelOrder;
 import be.twofold.tinyaudio.core.internal.Packet;
 import be.twofold.tinyaudio.ogg.internal.OggPacketReader;
 import be.twofold.tinyaudio.ogg.internal.OggPageReader;
@@ -137,6 +138,7 @@ class VorbisAudioDecoderIT {
             int channels = decoder.info().channels();
             assertThat(channels).isEqualTo(expected.length);
             float[][] pcm = new float[channels][4096];
+            int[] order = ChannelOrder.vorbis(channels); // libvorbis returns Vorbis order
 
             int frames = 0;
             while (true) {
@@ -148,7 +150,7 @@ class VorbisAudioDecoderIT {
                 assertThat(frames + n).isLessThanOrEqualTo(expected[0].length);
                 for (int c = 0; c < channels; c++) {
                     for (int i = 0; i < n; i++) {
-                        float expect = expected[c][frames + i];
+                        float expect = expected[order[c]][frames + i];
                         if (Math.abs(pcm[c][i] - expect) > EPSILON) {
                             assertThat(pcm[c][i]).isEqualTo(expect);
                         }

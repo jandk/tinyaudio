@@ -6,11 +6,13 @@ import java.io.IOException;
 
 public abstract class BlockAudioDecoder implements AudioDecoder {
     private final float[][] pcmFloat;
+    private final int[] channelOrder;
     private int position;
     private int available;
 
-    protected BlockAudioDecoder(int channels, int blockSize) {
-        pcmFloat = new float[channels][blockSize];
+    protected BlockAudioDecoder(int channels, int blockSize, int[] channelOrder) {
+        this.pcmFloat = new float[channels][blockSize];
+        this.channelOrder = channelOrder;
     }
 
     /**
@@ -29,7 +31,7 @@ public abstract class BlockAudioDecoder implements AudioDecoder {
 
         int count = Math.min(len, available - position);
         for (int ch = 0; ch < pcmFloat.length; ch++) {
-            float[] src = pcmFloat[ch];
+            float[] src = pcmFloat[channelOrder[ch]];
             short[] dst = pcm[ch];
             for (int i = 0; i < count; i++) {
                 dst[off + i] = toShort(src[position + i]);
@@ -50,7 +52,7 @@ public abstract class BlockAudioDecoder implements AudioDecoder {
 
         int count = Math.min(len, available - position);
         for (int ch = 0; ch < pcmFloat.length; ch++) {
-            System.arraycopy(pcmFloat[ch], position, pcm[ch], off, count);
+            System.arraycopy(pcmFloat[channelOrder[ch]], position, pcm[ch], off, count);
         }
         position += count;
         return count;

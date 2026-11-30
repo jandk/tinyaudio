@@ -3,6 +3,7 @@ package be.twofold.tinyaudio.flac;
 import be.twofold.tinyaudio.core.AudioInfo;
 import be.twofold.tinyaudio.core.UnsupportedFormatException;
 import be.twofold.tinyaudio.core.internal.BlockAudioDecoder;
+import be.twofold.tinyaudio.core.internal.ChannelOrder;
 import be.twofold.tinyaudio.core.internal.Packet;
 import be.twofold.tinyaudio.core.internal.PacketSource;
 import be.twofold.tinyaudio.flac.internal.FlacDecoder;
@@ -19,7 +20,7 @@ final class FlacAudioDecoder extends BlockAudioDecoder {
     private final int[][] pcmInt;
 
     FlacAudioDecoder(PacketSource packets, StreamInfo streamInfo, String container) throws UnsupportedFormatException {
-        super(streamInfo.channels(), streamInfo.maxBlockSizeOrDefault());
+        super(streamInfo.channels(), streamInfo.maxBlockSizeOrDefault(), ChannelOrder.identity(streamInfo.channels()));
 
         this.decoder = new FlacDecoder(streamInfo);
         this.packets = Objects.requireNonNull(packets);

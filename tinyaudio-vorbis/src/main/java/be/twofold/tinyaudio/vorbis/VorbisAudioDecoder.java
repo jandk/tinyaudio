@@ -2,6 +2,7 @@ package be.twofold.tinyaudio.vorbis;
 
 import be.twofold.tinyaudio.core.AudioInfo;
 import be.twofold.tinyaudio.core.internal.BlockAudioDecoder;
+import be.twofold.tinyaudio.core.internal.ChannelOrder;
 import be.twofold.tinyaudio.core.internal.Packet;
 import be.twofold.tinyaudio.core.internal.PacketSource;
 import be.twofold.tinyaudio.ogg.internal.OggTrim;
@@ -19,7 +20,7 @@ final class VorbisAudioDecoder extends BlockAudioDecoder {
     private final OggTrim oggTrim = new OggTrim();
 
     VorbisAudioDecoder(PacketSource packets, Identification identification, Setup setup) {
-        super(identification.channels(), identification.blockSize1());
+        super(identification.channels(), identification.blockSize1(), ChannelOrder.vorbis(identification.channels()));
         this.packets = Objects.requireNonNull(packets);
         this.identification = Objects.requireNonNull(identification);
         this.decoder = new VorbisDecoder(identification, setup);

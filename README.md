@@ -110,10 +110,13 @@ Short is converted from the float output: scaled by 32768, rounded and clamped.
 - FLAC up to 16 bits comes out exactly. Anything higher is rounded to 16 bits.
 - Opus is soft clipped first, just like libopus does for its 16-bit output.
 
-Channels come in the order of the codec, which is not the same everywhere. Thanks, history.
+Channels always come in WAVE order, whatever the codec stores. For 5.1: front left, front right, center, LFE, back left,
+back right.
 
-- FLAC uses WAVE order. For 5.1: front left, front right, center, LFE, back left, back right.
-- Vorbis and Opus use Vorbis order. For 5.1: front left, center, front right, back left, back right, LFE.
+- FLAC already uses WAVE order.
+- Vorbis and Opus store Vorbis order (front left, center, front right, back left, back right, LFE), so they're
+  reordered. Thanks, history.
+- Above 8 channels, and for Opus mapping family 255, the order is up to the application, so channels come out as stored.
 
 ## Errors
 
@@ -187,7 +190,6 @@ java -jar tinyaudio-app/target/tinyaudio-app-0.1-SNAPSHOT.jar music.flac
 
 ## Todo
 
-- The same channel order for every codec, instead of whatever the codec likes.
 - The channel layout in `AudioInfo`, for FLAC files with a channel mask.
 - Seeking.
 - An API for the metadata.

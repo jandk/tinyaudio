@@ -1,6 +1,7 @@
 package be.twofold.tinyaudio.opus;
 
 import be.twofold.tinyaudio.core.AudioDecoder;
+import be.twofold.tinyaudio.core.internal.ChannelOrder;
 import be.twofold.tinyaudio.ogg.internal.OggPacketReader;
 import be.twofold.tinyaudio.ogg.internal.OggPageReader;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -29,6 +30,8 @@ class OpusOggIT {
             int channels = decoder.info().channels();
             int expected = reference.capacity() / 2 / channels;
             short[][] pcm = new short[channels][MAX_FRAMES];
+            short[] frame = new short[channels];
+            int[] order = ChannelOrder.vorbis(channels);
 
             int frames = 0;
             while (true) {
@@ -42,7 +45,10 @@ class OpusOggIT {
                     .isLessThanOrEqualTo(expected);
                 for (int i = 0; i < n; i++) {
                     for (int c = 0; c < channels; c++) {
-                        short sample = reference.getShort();
+                        frame[c] = reference.getShort();
+                    }
+                    for (int c = 0; c < channels; c++) {
+                        short sample = frame[order[c]];
                         if (Math.abs(pcm[c][i] - sample) > 1) {
                             fail("Mismatch at frame %d, channel %d: %d != %d", frames + i, c, pcm[c][i], sample);
                         }

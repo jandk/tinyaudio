@@ -1,6 +1,7 @@
 package be.twofold.tinyaudio.opus;
 
 import be.twofold.tinyaudio.core.AudioFormatException;
+import be.twofold.tinyaudio.core.internal.ChannelOrder;
 import be.twofold.tinyaudio.core.internal.IOUtils;
 
 import java.nio.ByteBuffer;
@@ -150,6 +151,12 @@ final class OpusIdentification {
 
     int[] mapping() {
         return mapping;
+    }
+
+    int[] order() {
+        return mappingFamily == 1
+            ? ChannelOrder.vorbis(channels)
+            : ChannelOrder.identity(channels);
     }
 
     @Override

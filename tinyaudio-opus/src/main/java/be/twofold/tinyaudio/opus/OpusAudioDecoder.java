@@ -23,7 +23,7 @@ final class OpusAudioDecoder extends BlockAudioDecoder {
     private int skip;
 
     OpusAudioDecoder(PacketSource packets, OpusIdentification identification) {
-        super(identification.channels(), MAX_BLOCK_SIZE);
+        super(identification.channels(), MAX_BLOCK_SIZE, identification.order());
         this.packets = Objects.requireNonNull(packets);
         this.identification = Objects.requireNonNull(identification);
         this.decoder = new OpusMsDecoder(
